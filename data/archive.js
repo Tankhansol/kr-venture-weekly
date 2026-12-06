@@ -5,9 +5,11 @@
  * keywords: 검색용 회사·기관명 (선택). 제목·대표 딜은 목록용 요약입니다.
  */
 window.KVW_ARCHIVE = {
-  latest: 29,
+  latest: 30,
   legacyBase: 'https://mjbfkqkk.gensparkspace.com/issues/issue-',
   issues: [
+    { no: 30, week: '12월 1주', local: true, title: '국민성장펀드 블라인드 7.2조 원 · Anthropic 나스닥100 · 비트코인 급락', deals: '뮤즈엠 433억 원 · Cognition $3B+ · Discovery Loop $1.2B',
+      keywords: '뮤즈엠 노타 채널코퍼레이션 채널톡 로커스 Cognition Baseten Discovery Loop Kepler Aikido TerraFirma Eon Augment Pangram 국민성장펀드 블라인드펀드 Anthropic 나스닥100 엔비디아 Character.AI OpenAI T. Rowe Price 비트코인 BTC ETF Strategy MSCI FOMC 다다닥헬스케어 스완로보틱스 홈앤코 SK K-AI 얼라이언스' },
     { no: 29, week: '11월 4주', local: true, title: '국민성장펀드 저리대출 81.6% 대기업 · 삼성전자 CES 휴머노이드', deals: '언락드브랜드 320억 원 · Embo $110M · Agon $70M',
       keywords: '언락드브랜드 에티포스 큐어버스 Embo Agon Zipher AidenAI Lute Sooner Korben 국민성장펀드 저리대출 엔비디아 젠슨 황 삼성전자 휴머노이드 RX사업추진실 피클 Pickle AI 에이전트 BC카드 Cerberus Airbus BlackSky EpochGeo 삼성증권 2027 전망 스타트업레시피' },
     { no: 28, week: '11월 3주', local: true, title: '1~3분기 벤처투자·펀드결성 역대 최대 · Anthropic 나스닥 상장', deals: '메디인테크 338억 원 · Isomorphic Labs $5B · Genesis AI $500M',
