@@ -27,7 +27,7 @@ window.KVW_ISSUES[18] = {
       "title": "BestBrokers: 2026년 신규 유니콘의 약 39%가 AI·로보틱스",
       "facts": [
         "2026년 신규 유니콘 191개 중 AI 49개(25.7%), 로보틱스 26개(13.6%)",
-        "두 분야 합산 약 39%* (Crunchbase·PitchBook 등 인용 집계)"
+        "두 분야 합산 약 39% (Crunchbase·PitchBook 등 인용 집계)"
       ],
       "sources": [
         {
