@@ -139,7 +139,7 @@
         '<p class="delta"><b>' + esc(b.delta) + '</b> <span>' + esc(b.sub) + '</span></p></div>';
     }).join('');
     var derived = R.derived.map(function (d) {
-      return '<div class="mini"><p class="label">' + esc(d.label) + '*</p><p class="value">' + esc(d.value) + '</p><p class="sub">' + esc(d.sub) + '</p></div>';
+      return '<div class="mini"><p class="label">' + esc(d.label) + '</p><p class="value">' + esc(d.value) + '</p><p class="sub">' + esc(d.sub) + '</p></div>';
     }).join('');
 
     var yearRows = R.rows.map(function (r) {
@@ -204,8 +204,8 @@
       '<div class="band-derived grid grid-4" style="gap:12px">' + derived + '</div></div>' +
       '<div style="display:flex;justify-content:flex-end;margin-top:16px"><div class="legend"><span><i style="background:var(--ink)"></i>연간 실적</span><span><i style="background:var(--accent)"></i>1~' + esc(M.month) + '월 누계</span></div></div>' +
       '<div class="table-box" style="margin-top:8px"><table style="min-width:920px"><thead><tr>' +
-      '<th>연도</th><th>신규투자 (조 원)</th><th class="r">피투자기업</th><th class="r">기업당 평균* (억 원)</th>' +
-      '<th>조합결성 (조 원)</th><th class="r">조합 수</th><th class="r">조합당 평균* (억 원)</th><th class="r">운영 조합 약정액 (조 원)</th>' +
+      '<th>연도</th><th>신규투자 (조 원)</th><th class="r">피투자기업</th><th class="r">기업당 평균 (억 원)</th>' +
+      '<th>조합결성 (조 원)</th><th class="r">조합 수</th><th class="r">조합당 평균 (억 원)</th><th class="r">운영 조합 약정액 (조 원)</th>' +
       '</tr></thead><tbody>' + yearRows + '</tbody></table></div>' +
       '<p class="table-note">' + esc(M.years[M.years.length - 2] + '·' + M.years[M.years.length - 1] + '은 1~' + M.month + '월 누계, 그 외는 연간 실적 · 운영 조합 약정액은 연말(누계 열은 ' + M.month + '월 말) 기준') + '</p>' +
       '<div class="grid grid-2" style="margin-top:20px">' +
@@ -220,7 +220,7 @@
       '<div class="grid grid-2-wide">' +
       '<div class="card"><div class="card-head"><h4 class="card-title">신규 등록 벤처투자회사</h4><span class="num small">' + esc((M.newFirms || []).length) + '개사</span></div>' +
       '<ul class="firm-list">' + firms + '</ul><p class="card-foot">' + esc(M.firmTypeNote) + '</p></div>' +
-      '<div class="card"><div class="card-head"><h4 class="card-title">조합결성 상위 10개 운용사</h4><span class="small muted">상위 10개사 합계* ' + esc(R.topSum) + '억 원</span></div>' +
+      '<div class="card"><div class="card-head"><h4 class="card-title">조합결성 상위 10개 운용사</h4><span class="small muted">상위 10개사 합계 ' + esc(R.topSum) + '억 원</span></div>' +
       '<div style="overflow-x:auto;margin-top:8px"><table class="inline-table" style="min-width:440px"><thead><tr><th class="num">순위</th><th>운용사</th><th>구분</th><th class="r">결성액 (억 원)</th></tr></thead>' +
       '<tbody id="top-body"></tbody></table></div>' +
       '<div style="margin-top:auto;padding-top:12px"><button type="button" class="btn btn-outline" id="top-toggle" aria-controls="top-body" aria-expanded="false">전체 보기</button></div></div>' +
@@ -236,7 +236,7 @@
       '<div style="overflow-x:auto;margin-top:8px;flex:1"><table class="inline-table" style="height:100%"><thead><tr><th>연도</th><th class="r">상장 기업</th><th class="r">VC 투자기업</th><th class="r">비중</th></tr></thead><tbody>' + kosdaq + '</tbody></table></div></div>' +
       '</div></div>' +
 
-      '<p class="source-line">자료: ' + esc(M.sourceName + ' ' + M.updated + ' (' + M.sourceScope + ')') + ' · * 원자료 기반 계산 · 소수 둘째 자리 반올림</p>' +
+      '<p class="source-line">자료: ' + esc(M.sourceName + ' ' + M.updated + ' (' + M.sourceScope + ')') + ' · 소수 둘째 자리 반올림</p>' +
       '</div></section>';
   }
 

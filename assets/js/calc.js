@@ -147,13 +147,13 @@
 
     var big = [
       { label: '신규투자', value: jo(inv[n]), unit: '조 원',
-        delta: D.growthReported && num(D.growthReported.invest) !== null ? pctSigned(num(D.growthReported.invest) / 100) : unit(pctSigned(growth(inv[n], inv[p])), '*'),
+        delta: D.growthReported && num(D.growthReported.invest) !== null ? pctSigned(num(D.growthReported.invest) / 100) : unit(pctSigned(growth(inv[n], inv[p])), ''),
         sub: '피투자 ' + fmtInt(co[n]) + '개사' },
       { label: '신규 조합결성', value: jo(fu[n]), unit: '조 원',
-        delta: D.growthReported && num(D.growthReported.funds) !== null ? pctSigned(num(D.growthReported.funds) / 100) : unit(pctSigned(growth(fu[n], fu[p])), '*'),
+        delta: D.growthReported && num(D.growthReported.funds) !== null ? pctSigned(num(D.growthReported.funds) / 100) : unit(pctSigned(growth(fu[n], fu[p])), ''),
         sub: fmtInt(fc[n]) + '개 조합' },
       { label: '운영 조합 약정액', value: jo(aum[n]), unit: '조 원',
-        delta: unit(pctSigned(growth(aum[n], aum[p])), '*'), sub: fmtInt(aumC[n]) + '개 조합' },
+        delta: unit(pctSigned(growth(aum[n], aum[p])), ''), sub: fmtInt(aumC[n]) + '개 조합' },
       { label: '벤처투자회사', value: fmtInt(D.firms && D.firms.total), unit: '개사',
         delta: '신규 ' + fmtInt(D.firms && D.firms.newYtd) + '개', sub: '말소 ' + fmtInt(D.firms && D.firms.removed) + '개' }
     ];
@@ -185,7 +185,7 @@
     var sectors = (D.sectors || []);
     var secMax = maxOf(sectors.map(function (s) { return s.pct; }));
     var sectorRows = sectors.map(function (s) {
-      return { name: s.name, pct: fmt1(s.pct) + '%', amt: fmtInt(s.amt), yoy: unit(pctSigned(growth(s.amt, s.prev)), '*'),
+      return { name: s.name, pct: fmt1(s.pct) + '%', amt: fmtInt(s.amt), yoy: unit(pctSigned(growth(s.amt, s.prev)), ''),
         bar: barWidth(s.pct, secMax) };
     });
 
