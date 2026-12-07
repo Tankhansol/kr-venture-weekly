@@ -36,7 +36,72 @@
   // issuesMap: { no: issueData }. 반환: 합친 딜 목록. 각 딜에 issues[](오름차순) 부여
   // 같은 딜이 여러 호에 실리면 가장 최근 호의 기록을 대표로 쓴다
   // sectorMap: { 기업명키: 섹터 } (data/deal-sectors.js). 딜 데이터의 cat 값이 우선, 없으면 '미분류'
-  function build(issuesMap, sectorMap) {
+
+  // ---- 투자자 칸 구조화: "A·B(공동 리드), C(신규) 등" → { lead: [...], others: [...] } ----
+  function splitTop(s, sep) {
+    var out = [], depth = 0, cur = '';
+    for (var i = 0; i < s.length; i++) {
+      var ch = s.charAt(i);
+      if (ch === '(') depth++;
+      if (ch === ')') depth = Math.max(0, depth - 1);
+      if (depth === 0 && sep.indexOf(ch) !== -1) { out.push(cur); cur = ''; } else cur += ch;
+    }
+    out.push(cur);
+    return out.map(function (x) { return x.trim(); }).filter(Boolean);
+  }
+  function cleanName(n) {
+    return str(n).replace(/\s+(참여|등)(\s*\d+\s*곳)?$/, '').replace(/\s*등\s*\d+\s*곳$/, '').replace(/\s+등$/, '')
+      .replace(/^(영국|미국|일본|중국|프랑스|독일)\s+/, '').trim();
+  }
+  function aliasOf(n, aliases) {
+    var k = nameKey(n);
+    return aliases && Object.prototype.hasOwnProperty.call(aliases, k) ? aliases[k] : n;
+  }
+  function parseInvestors(text, aliases) {
+    var res = { lead: [], others: [] };
+    var t = str(text).trim();
+    if (!t || /^비공개$/.test(t)) return res;
+    splitTop(t, ',').forEach(function (g) {
+      var groupLead = /\)?\s*공동\s*리드$/.test(g) && !/\([^()]*공동\s*리드\)$/.test(g);
+      if (groupLead) g = g.replace(/\s*공동\s*리드$/, '');
+      g = g.replace(/\s+참여$/, '');
+      var toks = splitTop(g, '·').map(function (tok) {
+        var m = tok.match(/^(.*?)\s*\(([^()]*)\)\s*(등.*)?$/);
+        return m ? { name: cleanName(m[1]), tag: m[2] } : { name: cleanName(tok), tag: '' };
+      });
+      // "A·B(공동 리드)": 마지막 토큰의 꼬리표를 앞의 꼬리표 없는 토큰에도 적용
+      var last = toks[toks.length - 1];
+      if (toks.length > 1 && last.tag) toks.forEach(function (x) { if (!x.tag) x.tag = last.tag; });
+      toks.forEach(function (x) {
+        if (!x.name || /비공개|글로벌 인터넷 기업/.test(x.name + x.tag)) return;
+        if (/고객사|인수자|대출/.test(x.tag)) return; // 투자자가 아닌 역할
+        var nm = aliasOf(x.name, aliases);
+        if (!nm) return;
+        var isLead = groupLead || /리드|단독/.test(x.tag);
+        var arr = isLead ? res.lead : res.others;
+        if (res.lead.indexOf(nm) === -1 && res.others.indexOf(nm) === -1) arr.push(nm);
+      });
+    });
+    return res;
+  }
+
+  // ---- CSV 내보내기 (엑셀용 UTF-8 BOM 포함) ----
+  function csvCell(v) {
+    var s = str(v);
+    return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  }
+  function toCSV(list) {
+    var head = ['기업', '지역', '분류', '섹터', '라운드', '금액(원문)', '국내 금액(억 원)', '해외 금액(US$ M)', '리드 투자자', '기타 투자자', '투자자(원문)', '비고', '발표일', '수록 호', '출처', '출처 URL'];
+    var rows = (list || []).map(function (d) {
+      var amt = d.amountText || (d.region === '해외' ? (d.usdM !== null ? '$' + d.usdM + 'M' : '') : (d.krw !== null ? d.krw + '억 원' : ''));
+      return [d.name, d.region, d.cat, d.sector, d.round, amt, d.krw === null ? '' : d.krw, d.usdM === null ? '' : d.usdM,
+        (d.leadInvestors || []).join('; '), (d.otherInvestors || []).join('; '), d.investors, d.note, d.date,
+        (d.issues || []).join('·'), d.source ? d.source.name : '', d.source ? d.source.url : ''].map(csvCell).join(',');
+    });
+    return '﻿' + [head.join(',')].concat(rows).join('\r\n');
+  }
+
+  function build(issuesMap, sectorMap, aliases) {
     sectorMap = sectorMap || {};
     var nos = Object.keys(issuesMap || {}).map(Number).filter(function (n) { return isFinite(n); }).sort(function (a, b) { return a - b; });
     var byKey = {}, order = [];
@@ -55,11 +120,13 @@
     });
     return order.map(function (k) {
       var r = byKey[k], d = r.deal;
+      var inv = parseInvestors(d.investors, aliases);
       return {
         key: k, name: str(d.name).trim(), region: d.region === '해외' ? '해외' : '국내',
         sector: str(d.sector), cat: str(d.cat).trim() || str(sectorMap[nameKey(d.name)]).trim() || '미분류', round: str(d.round), krw: numOrNull(d.krw), usdM: numOrNull(d.usdM),
         amountText: d.amountText ? str(d.amountText) : '', note: str(d.note), investors: str(d.investors),
-        date: str(d.date), source: d.source || null, issues: r.issues, latestIssue: r.issues[r.issues.length - 1]
+        date: str(d.date), source: d.source || null, issues: r.issues, latestIssue: r.issues[r.issues.length - 1],
+        leadInvestors: inv.lead, otherInvestors: inv.others
       };
     });
   }
@@ -131,5 +198,6 @@
   }
 
   return { build: build, query: query, counts: counts, catCounts: catCounts, nameKey: nameKey, isNew: isNew,
-    dealKey: dealKey, dateKey: dateKey, amountValue: amountValue };
+    dealKey: dealKey, dateKey: dateKey, amountValue: amountValue,
+    parseInvestors: parseInvestors, toCSV: toCSV };
 });

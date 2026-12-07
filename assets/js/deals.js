@@ -67,7 +67,7 @@
   }
 
   function render() {
-    var all = D.build(window.KVW_ISSUES || {}, window.KVW_DEAL_SECTOR_MAP);
+    var all = D.build(window.KVW_ISSUES || {}, window.KVW_DEAL_SECTOR_MAP, window.KVW_INVESTOR_ALIASES);
     var c = D.counts(all, A.latest);
     var hasUncat = all.some(function (d) { return d.cat === '미분류'; });
     var catList = CATS.concat(hasUncat ? ['미분류'] : []);
@@ -92,6 +92,7 @@
       '<label class="search">기업·섹터·투자자 검색<input id="deal-q" type="search" placeholder="예: 로봇, Sequoia, 하나증권" autocomplete="off" maxlength="60"></label>' +
       '<label class="search sort">정렬<select id="deal-sort"><option value="date">발표일 최신순</option><option value="amount">금액 큰 순</option></select></label>' +
       '<button type="button" class="btn btn-outline" id="deal-reset">필터 초기화</button>' +
+      '<button type="button" class="btn btn-outline" id="deal-csv">CSV 내려받기</button>' +
       '</div></div>' +
       '<p class="small muted" id="deal-status" role="status" style="margin:16px 0 0"></p>' +
       '<p class="small muted new-legend"><span class="swatch" aria-hidden="true"></span>최신호(No. ' + esc(K.pad2(A.latest)) + ') 수록 딜</p>' +
@@ -161,6 +162,9 @@
         if (f === 'all') { state.region = '전체'; state.cat = '전체'; state.onlyNew = false; state.q = ''; q.value = ''; }
         else if (f === 'new') { state.region = '전체'; state.onlyNew = true; }
         else { state.region = f; state.onlyNew = false; }
+      } else if (t.id === 'deal-csv') {
+        downloadCSV(D.query(all, { q: state.q, region: state.region, cat: state.cat, latest: A.latest, onlyNew: state.onlyNew, sort: state.sort }));
+        return;
       } else if (t.id === 'deal-reset') {
         state = { q: '', region: '전체', cat: '전체', onlyNew: false, sort: 'date' }; q.value = ''; sort.value = 'date';
       } else return;
@@ -169,6 +173,17 @@
     q.addEventListener('input', function () { state.q = q.value.trim().slice(0, 60); draw(); });
     sort.addEventListener('change', function () { state.sort = sort.value === 'amount' ? 'amount' : 'date'; draw(); });
     draw();
+  }
+
+  function downloadCSV(list) {
+    try {
+      var blob = new Blob([D.toCSV(list)], { type: 'text/csv;charset=utf-8' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'kr-venture-weekly-deals-' + new Date().toISOString().slice(0, 10) + '.csv';
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 0);
+    } catch (e) { /* 내려받기 미지원 브라우저 */ }
   }
 
   function fig(key, label, value, note) {

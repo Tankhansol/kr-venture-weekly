@@ -115,6 +115,25 @@ var multi = real.filter(function (d) { return d.issues.length > 1; });
 console.log('실데이터: 원 ' + rawCount + '건 → 병합 ' + real.length + '건, 여러 호 수록 ' + multi.length + '건 (' +
   multi.map(function (d) { return d.name + '[' + d.issues.join('·') + ']'; }).join(', ') + ')');
 
+// 투자자 구조화·CSV
+(function () {
+  var P = D.parseInvestors;
+  function j(x) { return JSON.stringify(x); }
+  ok(j(P('A·B(공동 리드), C(신규) 등')) === j({ lead: ['A', 'B'], others: ['C'] }), '공동 리드 꼬리표 앞 토큰 적용', j(P('A·B(공동 리드), C(신규) 등')));
+  ok(j(P('A(리드)·B·C')) === j({ lead: ['A'], others: ['B', 'C'] }), '리드 꼬리표는 해당 토큰만');
+  ok(j(P('X(기존)·Y(신규) 공동 리드, Z 등')) === j({ lead: ['X', 'Y'], others: ['Z'] }), '그룹 뒤 "공동 리드"');
+  ok(j(P('Accel(지분 $26M 리드), L(벤처 대출 $21M 리드)')) === j({ lead: ['Accel'], others: [] }), '대출기관 제외');
+  ok(j(P('S(리드), G(고객사)·C 등')) === j({ lead: ['S'], others: ['C'] }), '고객사 제외');
+  ok(j(P('W(코스닥 상장사, 지분 10.52%·2대 주주)')) === j({ lead: [], others: ['W'] }), '괄호 안 쉼표·가운뎃점 무시');
+  ok(j(P('비공개')) === j({ lead: [], others: [] }), '비공개는 빈 목록');
+  ok(j(P('K 등 8곳(기존)')) === j({ lead: [], others: ['K'] }), '"등 N곳" 제거');
+  ok(j(P('에이티넘(리드)', { '에이티넘': '에이티넘인베스트먼트' })) === j({ lead: ['에이티넘인베스트먼트'], others: [] }), '별칭 표준화');
+  var csv = D.toCSV(D.build({ 1: { deals: [{ name: 'Q, Inc', region: '해외', usdM: 5, investors: 'A(리드)', note: '따옴표 "x"', date: '2026.01.01' }] } }));
+  ok(csv.charCodeAt(0) === 0xFEFF, 'CSV BOM');
+  ok(csv.indexOf('"Q, Inc"') !== -1 && csv.indexOf('"따옴표 ""x"""') !== -1, 'CSV 쉼표·따옴표 이스케이프');
+  ok(csv.split('\r\n').length === 2, 'CSV 머리행 + 1행');
+})();
+
 console.log('통과 ' + pass + '건, 결함 ' + defects.length + '건');
 defects.forEach(function (d) { console.log(' - ' + d); });
 process.exit(defects.length ? 1 : 0);

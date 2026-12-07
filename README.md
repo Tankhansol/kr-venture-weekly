@@ -71,6 +71,8 @@
 
 브라우저 저장소(localStorage 등)는 쓰지 않습니다.
 
+Deals 투자자 구조화: '주요 투자자' 원문을 deals-core.js의 parseInvestors가 리드·기타 투자자로 나눔(리드·단독·공동 리드 꼬리표 기준, 대출기관·고객사·인수자 제외). 이름 표준화는 data/investor-aliases.js. Deals 화면 'CSV 내려받기'는 현재 필터 결과를 엑셀용 UTF-8 CSV로 저장.
+
 방문자 통계: https://tankhansol.goatcounter.com (공개 주소 방문만 집계, 쿠키 없음)
 
 ## 6. 한도
