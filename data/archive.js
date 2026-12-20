@@ -5,9 +5,11 @@
  * keywords: 검색용 회사·기관명 (선택). 제목·대표 딜은 목록용 요약입니다.
  */
 window.KVW_ARCHIVE = {
-  latest: 31,
+  latest: 32,
   legacyBase: 'https://mjbfkqkk.gensparkspace.com/issues/issue-',
   issues: [
+    { no: 32, week: '12월 3주', local: true, title: '중기부 오픈이노베이션 842억 원 · Anthropic 시총 $2T · 엔비디아 중국 출하 중단', deals: '딥엑스 590억 원 · Ramp $3B · Physical Intelligence $1.5B',
+      keywords: '딥엑스 옵토전자 아크로멧 크리스틴컴퍼니 Ramp Physical Intelligence Perplexity Irregular Goodfire Crux AI Clearing Aktoria Minoic 중기부 오픈이노베이션 Anthropic 나스닥100 엔비디아 수출통제 다비오 코스닥 J.F. Lehman CRETI 프롭테크 스타트업레시피' },
     { no: 31, week: '12월 2주', local: true, title: '모태펀드 성과확산 방안 · Broadcom AI 반도체 +245% · Nscale 공사 중단', deals: '에스비티엘첨단소재 200억 원 · Exa $500M · Giga Energy $465M',
       keywords: '에스비티엘첨단소재 코넥티브 어사이드 Aside 지신 오토노머스에이투지 가네마쯔 Exa Giga Energy Rogo Overland AI Karman ZaiNar Mecka Conduct Slip Robotics LatentWorlds Raphe mPhibr 모태펀드 국민안전산업펀드 Broadcom 엔비디아 Nscale Hawley 데이터센터 OpenAI GPT-6.3 Astra Anthropic Model 7 Microsoft AI 안전 COMEUP 스타트업레시피 유니콘팩토리' },
     { no: 30, week: '12월 1주', local: true, title: '국민성장펀드 블라인드 7.2조 원 · Anthropic 나스닥100 · 비트코인 급락', deals: '뮤즈엠 433억 원 · Cognition $3B+ · Discovery Loop $1.2B',
