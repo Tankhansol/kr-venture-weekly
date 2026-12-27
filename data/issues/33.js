@@ -2,7 +2,7 @@
  * 제33호 (2026년 12월 4주차, 수록 2026.12.21~12.28) — Gemini 1차 검증 + AI 뉴스 데일리, 2026.12.28 원문 대조 반영
  * 32호 기간 발표분 중 미수록 항목(Databricks·Colovore·Catharos) 누락분으로 포함(운영자 규칙)
  * 피클: 미국 본사, 국내 분류(운영자 예외). 금액 성격 보도별 상이(시리즈A 단독 / 시드 이후 누적) → 비고에 병기
- * 국내 주간 집계(스타트업레시피·유니콘팩토리) 원문 확인 후 다음 업데이트에 추가
+ * 국내 주간 집계: 유니콘팩토리 12월 4주 그래픽(운영자 제공) 기준, 에니아이 금액 출처별 상이(약 203억 원 / 200억 원)
  * 금액: 국내 krw(억 원), 해외 usdM(백만 달러)
  */
 window.KVW_ISSUES = window.KVW_ISSUES || {};
@@ -119,6 +119,20 @@ window.KVW_ISSUES[33] = {
       sources: [
         { name: 'S&P Global Market Intelligence', url: 'https://www.spglobal.com/market-intelligence/en/news-insights/research/2026/12/ai-drives-record-410b-in-2026-venture-capital-mega-rounds', date: '2026.12.22' }
       ]
+    },
+    {
+      type: 'report', marker: 'REPORT · 투자 동향',
+      title: '12월 4주 국내 투자: 유니콘팩토리 집계 15곳',
+      facts: [
+        '100억 원 이상: 피클코리아 980억 원, 달파 470억 원, 메디인테크 438억 원, 에니아이 200억 원',
+        '이 밖에 더휴식 134억 원(SI), 노아스팜 시드 130억 원',
+        '시리즈B: 크라이오에이치앤아이 80억 원, 파지티브호텔 70억 원',
+        '에이치투메디, UCK파트너스에 350억 원 규모 매각(M&A)',
+        '소형 딜: 바이오드 34억 원, 신선고 17억 원, 모두사이언스 7억 원, 디엑스랩 5억 원'
+      ],
+      sources: [
+        { name: '유니콘팩토리 (이주의 투자유치)', url: 'https://www.unicornfactory.co.kr/hashtag/이주의투자유치', date: '2026.12.27' }
+      ]
     }
   ],
   deals: [
@@ -128,7 +142,7 @@ window.KVW_ISSUES[33] = {
     { name: '달파', region: '국내', sector: '소셜 월드모델', cat: 'AI 모델·소프트웨어', round: 'Series A', krw: 470, note: '누적 603억 원',
       investors: '케이투인베스트먼트·레전드캐피탈·크래프톤·미래에셋벤처투자·DSC 등', date: '2026.12.21',
       source: { name: '지디넷코리아', url: 'https://zdnet.co.kr/view/?no=20261221082811' } },
-    { name: '에니아이', region: '국내', sector: '조리 로봇', cat: '로봇·피지컬 AI', round: 'Series A', amountText: '약 203억 원', note: '약 $15M, DI동일 합작법인 설립 합의',
+    { name: '에니아이', region: '국내', sector: '조리 로봇', cat: '로봇·피지컬 AI', round: 'Series A', amountText: '약 203억 원', note: '약 $15M, 유니콘팩토리 집계 200억 원',
       investors: 'DI동일(리드)', date: '2026.12.21',
       source: { name: '지디넷코리아', url: 'https://zdnet.co.kr/view/?no=20261221153651' } },
     { name: '메디인테크', region: '국내', sector: '전동식 AI 로봇 내시경', cat: '바이오·헬스케어', round: 'Series C', krw: 100, note: '산업은행 납입, 시리즈C 438억 원 완료',

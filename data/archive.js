@@ -9,7 +9,7 @@ window.KVW_ARCHIVE = {
   legacyBase: 'https://mjbfkqkk.gensparkspace.com/issues/issue-',
   issues: [
     { no: 33, week: '12월 4주', local: true, title: '창업지원 4조6,943억 원 · 미 수출통제법 발효 · SB Energy IPO 보류', deals: '피클 7,300만 달러 · Databricks $4B · Mujin $168M',
-      keywords: '피클 Pickle 달파 에니아이 메디인테크 씨메스로보틱스 글로랑 포도 Databricks Colovore Catharos Mujin Plaud BionIT 중기부 창업지원 통합공고 수출통제법 Export Controls Modernization Act 인텔 Crescent Island SoftBank SB Energy Palo Alto Terra Security KT인베스트먼트 S&P Global 메가라운드' },
+      keywords: '피클코리아 크라이오에이치앤아이 파지티브호텔 노아스팜 더휴식 에이치투메디 바이오드 신선고 모두사이언스 디엑스랩 워터베이션 뉴타입인더스트리즈 유니콘팩토리 피클 Pickle 달파 에니아이 메디인테크 씨메스로보틱스 글로랑 포도 Databricks Colovore Catharos Mujin Plaud BionIT 중기부 창업지원 통합공고 수출통제법 Export Controls Modernization Act 인텔 Crescent Island SoftBank SB Energy Palo Alto Terra Security KT인베스트먼트 S&P Global 메가라운드' },
     { no: 32, week: '12월 3주', local: true, title: '중기부 오픈이노베이션 842억 원 · Anthropic 시총 $2T · 엔비디아 중국 출하 중단', deals: '딥엑스 590억 원 · Ramp $3B · Physical Intelligence $1.5B',
       keywords: '제이제이앤컴퍼니스 알리타메드 딥엑스 옵토전자 아크로멧 크리스틴컴퍼니 Ramp Physical Intelligence Perplexity Irregular Goodfire Crux AI Clearing Aktoria Minoic 중기부 오픈이노베이션 Anthropic 나스닥100 엔비디아 수출통제 다비오 코스닥 J.F. Lehman CRETI 프롭테크 스타트업레시피' },
     { no: 31, week: '12월 2주', local: true, title: '모태펀드 성과확산 방안 · Broadcom AI 반도체 +245% · Nscale 공사 중단', deals: '에스비티엘첨단소재 200억 원 · Exa $500M · Giga Energy $465M',
